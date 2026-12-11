@@ -1,0 +1,85 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                     String          @id @default(uuid())
+  email                  String          @unique
+  username               String          @unique
+  name                   String
+  password               String
+  role                   String          @default("STUDENT")
+  resetPasswordTokenHash String?
+  resetPasswordExpiresAt DateTime?
+  createdAt              DateTime        @default(now())
+  media                  Media[]
+  messages               Message[]
+  profile                MemberProfile[]
+}
+
+model Media {
+  id        String   @id @default(uuid())
+  url       String
+  publicId  String?
+  title     String?
+  type      String   @default("IMAGE") // IMAGE or VIDEO
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  createdAt DateTime @default(now())
+}
+
+model Message {
+  id        String   @id @default(uuid())
+  content   String
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  createdAt DateTime @default(now())
+}
+
+model MemberProfile {
+  id        String   @id @default(uuid())
+  regNo     String   @unique
+  phoneNo   String
+  course    String
+  role      String   @default("Member") // e.g., Member, Treasurer, Chair
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  updatedAt DateTime @updatedAt
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  title     String
+  message   String
+  createdAt DateTime @default(now())
+}
+
+model AssociationProfile {
+  id                  String   @id @default("main-profile") // Forces a single row
+  realName            String?
+  nickname            String?
+  firstBorn           String?
+  lastBorn            String?
+  mostHandsome        String?
+  mostBeautiful       String?
+  sharpGirl           String?
+  sharpBoy            String?
+  lifeOfTheParty      String?
+  theSponsor          String?
+  bestChineseSpeakers String?
+  bestMoment          String?  @db.Text // @db.Text allows long paragraphs
+  worstMoment         String?  @db.Text
+  mostChaotic         String?
+  treasurersNightmare String?
+  updatedAt           DateTime @updatedAt
+}

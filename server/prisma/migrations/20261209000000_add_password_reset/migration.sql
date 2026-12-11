@@ -1,0 +1,6 @@
+ALTER TABLE "User"
+  ADD COLUMN IF NOT EXISTS "resetPasswordTokenHash" TEXT,
+  ADD COLUMN IF NOT EXISTS "resetPasswordExpiresAt" TIMESTAMP(3);
+
+ALTER TABLE "Media"
+  ADD COLUMN IF NOT EXISTS "publicId" TEXT;

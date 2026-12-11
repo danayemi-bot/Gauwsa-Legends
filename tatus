@@ -1,0 +1,19 @@
+ DEPLOYMENT.md                    | 167 [32m+++++[m
+ client/.env.example              |   5 [32m+[m
+ .../NotificationListener.tsx     |   3 [32m+[m[31m-[m
+ client/src/lib/api.ts            |   6 [32m+[m[31m-[m
+ client/src/pages/Charts.tsx      |   3 [32m+[m[31m-[m
+ client/src/pages/Dashboard.tsx   |   4 [32m+[m[31m-[m
+ client/src/pages/Gallery.tsx     |   4 [32m+[m[31m-[m
+ client/vercel.json               |   5 [32m+[m
+ render.yaml                      |  31 [32m+[m
+ server/.env.example              |  15 [32m+[m
+ server/package-lock.json         |  19 [32m+[m
+ server/package.json              |   5 [32m+[m[31m-[m
+ .../migration.sql                |   6 [32m+[m
+ server/prisma/schema.prisma      |   1 [32m+[m
+ server/src/index.ts              | 287 [32m++++++[m[31m---[m
+ .../upload.middleware.ts         |  36 [32m+[m[31m-[m
+ server/src/utils/email.ts        |  55 [32m+[m[31m-[m
+ vercel.json                      |   8 [32m+[m
+ 18 files changed, 497 insertions(+), 163 deletions(-)

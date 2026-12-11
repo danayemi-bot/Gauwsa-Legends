@@ -1,0 +1,101 @@
+/**
+ * Phase 0 Payload-First Security TDD Spec for GAUWSA Firestore Rules.
+ * Verifies that all 12 adversarial ("Dirty Dozen") payloads are rejected.
+ */
+
+export const DIRTY_DOZEN_CASES = [
+  {
+    name: '1. Privilege Escalation on Member Create',
+    path: '/members/stuA',
+    operation: 'create',
+    auth: null,
+    payload: { userId: 'stuA', name: 'Attacker', regNo: 'REG001', course: 'CS', role: 'Chair-Person', visibility: 'community' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '2. Shadow Field Injection on User Create',
+    path: '/users/userA',
+    operation: 'create',
+    auth: { uid: 'userA', email: 'student@example.com', email_verified: true },
+    payload: { uid: 'userA', name: 'Test', username: 'test', role: 'STUDENT', isSuperUser: true },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '3. Cross-User Profile Spoofing',
+    path: '/users/userB',
+    operation: 'create',
+    auth: { uid: 'userA', email: 'student@example.com', email_verified: true },
+    payload: { uid: 'userA', name: 'Spoof', username: 'spoof', role: 'STUDENT' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '4. PII Email Leak Read',
+    path: '/users/userB/private/info',
+    operation: 'get',
+    auth: { uid: 'userA', email: 'student@example.com', email_verified: true },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '5. PII Phone Leak Read',
+    path: '/members/userB/private/contact',
+    operation: 'get',
+    auth: { uid: 'userA', email: 'student@example.com', email_verified: true },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '6. Member Role Escalation on Update',
+    path: '/members/userA',
+    operation: 'update',
+    auth: { uid: 'userA', email: 'student@example.com', email_verified: true },
+    payload: { role: 'Chair-Person' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '7. Non-Admin Gallery Upload',
+    path: '/media/media1',
+    operation: 'create',
+    auth: { uid: 'userA', email: 'student@example.com', email_verified: true },
+    payload: { url: 'https://example.com/a.jpg', type: 'IMAGE', userId: 'userA', username: 'u', authorName: 'U', visibility: 'community' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '8. Non-Admin Notification Broadcast',
+    path: '/notifications/notif1',
+    operation: 'create',
+    auth: { uid: 'userA', email: 'student@example.com', email_verified: true },
+    payload: { title: 'Fake', message: 'Alert', createdBy: 'userA', visibility: 'community' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '9. Non-Admin Hall of Fame Edit',
+    path: '/associationProfile/main-profile',
+    operation: 'update',
+    auth: { uid: 'userA', email: 'student@example.com', email_verified: true },
+    payload: { nickname: 'Hacked' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '10. Chat Message Spoofing',
+    path: '/messages/msg1',
+    operation: 'create',
+    auth: { uid: 'userA', email: 'student@example.com', email_verified: true },
+    payload: { content: 'Hello', userId: 'userB', username: 'victim', authorName: 'Victim', visibility: 'community' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '11. ID Poisoning / Oversized Payload',
+    path: `/messages/${'a'.repeat(150)}`,
+    operation: 'create',
+    auth: { uid: 'userA', email: 'student@example.com', email_verified: true },
+    payload: { content: 'x'.repeat(2500), userId: 'userA', username: 'u', authorName: 'U', visibility: 'community' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '12. Client Timestamp Forgery',
+    path: '/messages/msg2',
+    operation: 'create',
+    auth: { uid: 'userA', email: 'student@example.com', email_verified: true },
+    payload: { content: 'Backdated', userId: 'userA', username: 'u', authorName: 'U', visibility: 'community', createdAt: '2020-01-01T00:00:00Z' },
+    expected: 'PERMISSION_DENIED',
+  },
+] as const;

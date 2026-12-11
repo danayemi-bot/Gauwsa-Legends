@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+:root[data-theme="darkblue"] {
+  color-scheme: dark;
+}
+
+:root[data-theme="darkblue"] body {
+  background-color: #061229;
+  color: #e2e8f0;
+}
+
+:root[data-theme="darkblue"] .bg-gray-50,
+:root[data-theme="darkblue"] .bg-gray-100 {
+  background-color: #061229;
+}
+
+:root[data-theme="darkblue"] .bg-white,
+:root[data-theme="darkblue"] .bg-white\/95,
+:root[data-theme="darkblue"] .bg-white\/80 {
+  background-color: #0d1f45;
+  color: #e2e8f0;
+}
+
+:root[data-theme="darkblue"] .bg-slate-50,
+:root[data-theme="darkblue"] .bg-slate-100 {
+  background-color: #122857;
+}
+
+:root[data-theme="darkblue"] .bg-blue-50 {
+  background-color: #16326b;
+}
+
+:root[data-theme="darkblue"] .from-white.to-blue-50 {
+  --tw-gradient-from: #0d1f45;
+  --tw-gradient-to: #132c61;
+}
+
+:root[data-theme="darkblue"] .border-gray-100,
+:root[data-theme="darkblue"] .border-gray-200,
+:root[data-theme="darkblue"] .border-slate-100,
+:root[data-theme="darkblue"] .border-slate-200,
+:root[data-theme="darkblue"] .border-slate-300,
+:root[data-theme="darkblue"] .border-blue-100,
+:root[data-theme="darkblue"] .border-white,
+:root[data-theme="darkblue"] .border-white\/70,
+:root[data-theme="darkblue"] .divide-gray-200 > :not(:last-child) {
+  border-color: #1e3d7a;
+}
+
+:root[data-theme="darkblue"] .text-gray-900,
+:root[data-theme="darkblue"] .text-gray-800,
+:root[data-theme="darkblue"] .text-slate-800,
+:root[data-theme="darkblue"] .text-blue-800 {
+  color: #f1f5f9;
+}
+
+:root[data-theme="darkblue"] .text-gray-700,
+:root[data-theme="darkblue"] .text-gray-600,
+:root[data-theme="darkblue"] .text-slate-700,
+:root[data-theme="darkblue"] .text-slate-600 {
+  color: #cbd5e1;
+}
+
+:root[data-theme="darkblue"] .text-gray-500,
+:root[data-theme="darkblue"] .text-gray-400,
+:root[data-theme="darkblue"] .text-slate-500 {
+  color: #94a3b8;
+}
+
+:root[data-theme="darkblue"] .text-blue-700,
+:root[data-theme="darkblue"] .text-blue-600,
+:root[data-theme="darkblue"] .text-blue-500 {
+  color: #60a5fa;
+}
+
+:root[data-theme="darkblue"] .hover\:bg-gray-50:hover,
+:root[data-theme="darkblue"] .hover\:bg-gray-100:hover,
+:root[data-theme="darkblue"] .hover\:bg-blue-50:hover,
+:root[data-theme="darkblue"] .hover\:bg-blue-100:hover {
+  background-color: #193875;
+}
+
+:root[data-theme="darkblue"] input:not([type="checkbox"]):not([type="radio"]),
+:root[data-theme="darkblue"] textarea,
+:root[data-theme="darkblue"] select {
+  background-color: #081633;
+  color: #f8fafc;
+  border-color: #274b91;
+}
+
+:root[data-theme="darkblue"] input::placeholder,
+:root[data-theme="darkblue"] textarea::placeholder {
+  color: #7c93bd;
+}
+
+:root[data-theme="darkblue"] .from-blue-50.to-cyan-50 {
+  --tw-gradient-from: #153169;
+  --tw-gradient-to: #123c73;
+  color: #93c5fd;
+  border-color: #25529e;
+}

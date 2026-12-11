@@ -1,0 +1,346 @@
+{
+  "entities": {
+    "UserPublic": {
+      "title": "UserPublic",
+      "description": "Public profile metadata for a registered GAUWSA user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "username": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 50,
+          "pattern": "^[a-zA-Z0-9_\\.\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["STUDENT", "ADMIN"],
+          "maxLength": 20
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "name", "username", "role", "createdAt", "updatedAt"]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Private PII document (email) isolated to the account owner and admins.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "Member": {
+      "title": "Member",
+      "description": "Official GAUWSA member directory entry (non-PII fields).",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "regNo": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 50
+        },
+        "course": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "role": {
+          "type": "string",
+          "enum": ["Member", "Treasurer", "Secretary", "Chair-Person", "Organizer", "Chair-Lady"],
+          "maxLength": 30
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["community"],
+          "maxLength": 20
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "name", "regNo", "course", "role", "visibility", "createdAt", "updatedAt"]
+    },
+    "MemberPrivate": {
+      "title": "MemberPrivate",
+      "description": "Private contact PII (phone number) isolated to the member owner and admins.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "phoneNo": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 30
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "phoneNo", "updatedAt"]
+    },
+    "Media": {
+      "title": "Media",
+      "description": "Gallery image item shared by association admins using external/free URLs.",
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 1000
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "type": {
+          "type": "string",
+          "enum": ["IMAGE"],
+          "maxLength": 10
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "username": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["community"],
+          "maxLength": 20
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["url", "type", "userId", "username", "authorName", "visibility", "createdAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Real-time association chat message.",
+      "type": "object",
+      "properties": {
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "username": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["community"],
+          "maxLength": 20
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["content", "userId", "username", "authorName", "visibility", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Official association announcement created by admins.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["community"],
+          "maxLength": 20
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["title", "message", "createdBy", "visibility", "createdAt"]
+    },
+    "AssociationProfile": {
+      "title": "AssociationProfile",
+      "description": "GAUWSA Hall of Fame and official association identity.",
+      "type": "object",
+      "properties": {
+        "realName": { "type": "string", "maxLength": 200 },
+        "nickname": { "type": "string", "maxLength": 200 },
+        "firstBorn": { "type": "string", "maxLength": 200 },
+        "lastBorn": { "type": "string", "maxLength": 200 },
+        "mostHandsome": { "type": "string", "maxLength": 200 },
+        "mostBeautiful": { "type": "string", "maxLength": 200 },
+        "sharpGirl": { "type": "string", "maxLength": 200 },
+        "sharpBoy": { "type": "string", "maxLength": 200 },
+        "lifeOfTheParty": { "type": "string", "maxLength": 200 },
+        "theSponsor": { "type": "string", "maxLength": 200 },
+        "bestChineseSpeakers": { "type": "string", "maxLength": 200 },
+        "bestMoment": { "type": "string", "maxLength": 2000 },
+        "worstMoment": { "type": "string", "maxLength": 2000 },
+        "mostChaotic": { "type": "string", "maxLength": 200 },
+        "treasurersNightmare": { "type": "string", "maxLength": 200 },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["updatedAt"]
+    },
+    "Admin": {
+      "title": "Admin",
+      "description": "Trusted admin role assignment documents.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "grantedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "grantedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublic" },
+      "description": "Public profile metadata for users."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Private PII (email) accessible only to the user or an admin."
+    },
+    "/members/{memberId}": {
+      "schema": { "$ref": "#/entities/Member" },
+      "description": "Community member directory entries (non-PII)."
+    },
+    "/members/{memberId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/MemberPrivate" },
+      "description": "Private member phone numbers accessible only to the owner or an admin."
+    },
+    "/media/{mediaId}": {
+      "schema": { "$ref": "#/entities/Media" },
+      "description": "Association photo gallery items."
+    },
+    "/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "Real-time association chat messages."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "Official association announcements."
+    },
+    "/associationProfile/{profileId}": {
+      "schema": { "$ref": "#/entities/AssociationProfile" },
+      "description": "Association Hall of Fame single-document record."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/Admin" },
+      "description": "Admin role allowlist managed by existing admins."
+    }
+  }
+}

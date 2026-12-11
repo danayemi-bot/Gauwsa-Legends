@@ -1,0 +1,21 @@
+{
+  "name": "gauwsa-website",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "npm --workspace=client run dev",
+    "start": "npm --workspace=server run start",
+    "build:client": "npm --workspace=client run build",
+    "build:server": "npm --workspace=server run build",
+    "build": "npm run build:client && npm run build:server",
+    "lint": "npm --workspace=client run lint && ./client/node_modules/.bin/eslint --config eslint.config.js firestore.rules"
+  },
+  "dependencies": {
+    "@firebase/eslint-plugin-security-rules": "^0.0.2",
+    "firebase": "^13.5.0"
+  }
+}
